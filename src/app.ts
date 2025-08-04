@@ -1,7 +1,7 @@
 import * as express from "express";
 import * as expressWs from "express-ws";
 import * as bodyParser from "body-parser";
-
+import * as morgan from 'morgan';
 class App {
   public app;
   constructor() {
@@ -19,6 +19,10 @@ class App {
         extended: true,
       })
     );
+    // 使用 morgan 记录请求日志（'combined' 是标准 Apache 日志格式）
+    // this.app.use(morgan('combined'));  // 完整日志
+    // 或
+    this.app.use(morgan('dev'));       // 简洁的彩色日志（开发环境推荐）
     // 设置静态访问目录(Swagger)
     this.app.use(express.static("public"));
     // 设置跨域访问

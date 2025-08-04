@@ -9,6 +9,6 @@ export const connection = mysql.createConnection(
 
 export function queryTable(s: string): void {
   connection.query(s, (err) => {
-    err ? Logger.error(err) : Logger.info(`${s}表创建成功`);
+    err ? Logger.error(err) :``;
   });
 }

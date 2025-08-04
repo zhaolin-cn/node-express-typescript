@@ -55,6 +55,7 @@ export default {
     charset: "utf8mb4_general_ci",
     user: "root",
     password: "123456",
+    multipleStatements: true  // 允许执行多条SQL
   },
   mongodb: {},
   sqlite: {},

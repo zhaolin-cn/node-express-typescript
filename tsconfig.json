@@ -5,9 +5,21 @@
     "pretty": true,
     "sourceMap": true,
     "outDir": "dist",
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": "./", // 必须设置（指向项目根目录）
+    "paths": {
+      "@params/*": [
+        "src/types/params/*"
+      ],
+      "@utils/*": [
+        "src/utils/*"
+      ]
+    }
   },
-  "include": ["src/**/*.ts", "src/router/http.t1s", ],
+  "include": [
+    "src/**/*.ts",
+    "src/router/http.t1s",
+  ],
   "exclude": [
     "node_modules",
     "src/router/api/*.ts",

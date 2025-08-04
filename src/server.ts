@@ -3,17 +3,18 @@ import app from "./app";
 import config from "./config";
 import * as dayjs from "dayjs";
 import * as multer from "multer";
-import { user,demo } from "./models/mysql";
+import { user, role, carousel } from "./models/mysql";
 import Logger from "./loaders/logger";
 import { queryTable } from "./utils/mysql";
 const expressSwagger = require("express-swagger-generator")(app);
 expressSwagger(config.options);
 
 queryTable(user);
-queryTable(demo);
+queryTable(role);
+queryTable(carousel);
 
 import routes from "./router"
-app.use("/api",routes)
+app.use(config.api.prefix, routes)
 // import {
 //   login,
 //   register,
@@ -85,11 +86,7 @@ app.use("/api",routes)
 
 app
   .listen(config.port, () => {
-    Logger.info(`
-    ################################################
-    🛡️  Swagger文档地址: http://localhost:${config.port} 🛡️
-    ################################################
-  `);
+    Logger.info(`🛡️  Swagger文档地址------->: http://localhost:${config.port} 🛡️`);
   })
   .on("error", (err) => {
     Logger.error(err);

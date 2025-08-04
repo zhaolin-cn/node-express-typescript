@@ -2,9 +2,9 @@ import { Request,Response } from "express"
 
 
 /**
- * @route GET /dmeo/list
+ * @route GET /list
  * @summary Demo示例
- * @group captcha - Demo 列表
+ * @group captcha - Demo 列表 1
  * @returns {object} 200
  */
 
